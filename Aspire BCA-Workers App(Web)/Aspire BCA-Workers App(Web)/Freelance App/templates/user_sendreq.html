@@ -1,0 +1,80 @@
+{% include 'user_header.html' %}
+<br><br><br><br><br>
+<style>
+    body {
+        background-color: #f4f4f4;
+        font-family: 'Verdana', sans-serif;
+    }
+
+    center {
+        margin-top: 50px;
+    }
+
+    h2 {
+        font-family: 'Verdana', sans-serif;
+        padding: 20px;
+        background-color: #088fe9;
+        color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 50%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 20px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #3498db;
+        color: #fff;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    input[type="submit"] {
+        background-color: #2ecc71;
+        color: #fff;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 0 auto; 
+        display: block;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #27ae60;
+    }
+</style>
+<center>
+    <h2>Send Request</h2>
+    <table>
+        <form method="post">
+            <tr>
+                <th>Enter Request:</th>
+                <td><input type="text" name="req"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input class="btn btn-success" type="submit" name="submit"></td>
+            </tr>
+        </form>
+    </table>
+</center>
+<br><br><br>
+{% include 'footer.html'%}

@@ -1,0 +1,37 @@
+{% include 'admin_header.html' %}
+<div style="margin-bottom: 1em; margin-top: 3em; background: url('/static/assets/img/hero-bg.jpg'); height: 300px; width: 100%; background-size: cover;"></div>
+{% if data['view'] %}
+<center>
+    <form method="post" style="margin-bottom: 3rem; padding: 10px 2px; border: 1px solid powderblue; box-shadow: 2px 4px 6px lightblue;">
+        <h2 style="color: #2196F3;">Users</h2>
+        <table style="width: 1000px;">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Place</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data['view'] %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ i['firstname'] }} {{ i['lastname'] }}</td>
+                        <td>{{ i['place'] }}</td>
+                        <td>{{ i['phone'] }}</td>
+                        <td>{{ i['email'] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</center>
+{% else %}
+<center>
+<h2>No Registered Users</h2>
+</center>
+{% endif %}
+<br><br><br>
+{% include 'footer.html' %}

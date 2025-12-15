@@ -1,0 +1,78 @@
+{% include 'user_header.html' %}
+<br><br><br>
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    center {
+        margin-top: 30px;
+    }
+
+    form {
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 1px solid powderblue;
+        box-shadow: 0 4px 6px lightblue;
+        background-color: #f4f9fa;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #343a40;
+    }
+</style>
+{% if data['view'] %}
+<center>
+    <form method="post">
+        <table class="table table-striped" style="width: 1000px;">
+            <h2>Worker</h2>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Place</th>
+                <th>Phone</th>
+                <th>Email</th>
+            </tr>
+            {% for i in data['view'] %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{i['firstname']}} {{i['lastname']}}</td>
+                    <td>{{i['place']}}</td>
+                    <td>{{i['phone']}}</td>
+                    <td>{{i['email']}}</td>
+                </tr>
+            {% endfor %}	
+        </table>	
+    </form>
+</center>
+{% else %}
+<center>
+<h2>No Workers</h2>
+</center>
+{% endif %}
+<br><br><br>
+{% include 'footer.html' %}

@@ -1,0 +1,36 @@
+<!-- {% include 'serviceprovider_header.html'%}
+<br><br><br><br><br><br>
+<center>
+	<form method="post">
+		<h2>Remuneration</h2>
+	<table class="table table-borderless" style="width: 1000px;">
+		<tr>
+			<th>Amount</th>
+			<td><input type="text" name="amount" value="" class="form-control" required></td>
+		</tr>
+
+		<tr>
+			<td align="center" colspan="2"><input type="submit" name="submit" value="submit" class="btn btn-success" style="width: 150px;"></td>
+		</tr>	
+	</table>
+
+	<table>
+		<tr>
+			<th>#</th>
+			<th>Amount</th>
+			<th>Date</th>
+		</tr>
+		{% for i in data['view'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{i['amount']}}</td>
+			<td>{{i['date']}}</td>
+			<td><a href="?action=delete&rem_id={{i['remunration_id']}}&jid={{'job_id'}}" class="btn btn-outline-info">Delete</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+	</form>
+</center>
+
+
+{% include 'footer.html' %} -->

@@ -1,0 +1,148 @@
+{% include 'serviceprovider_header.html' %}
+<br><br><br>
+<style>
+    th, td {
+        padding: 15px;
+        text-align: left;
+    }
+
+    h2 {
+        font-family: 'Verdana', sans-serif;
+        padding: 20px;
+        color: #4CAF50; 
+    }
+
+    table {
+        width: 60%;
+        margin: auto;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #FFA500;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        display: block; 
+        margin: auto; 
+    }
+
+    input[type="submit"]:hover {
+        background-color: #FF8C00; 
+    }
+
+    .btn-primary {
+        background-color: #007BFF;
+        color: #fff;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+        display: block; 
+        margin: auto;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+{% if data['view'] %}
+    <center>
+        <h2>Update Profile</h2>
+        <form method="post">
+            <table>
+                <tr>
+                    <th>First Name</th>
+                    <td><input type="text" name="fname" value="{{data['view'][0]['firstname']}}" required></td>
+                </tr>
+                <tr>
+                    <th>Last Name</th>
+                    <td><input type="text" name="lname" value="{{data['view'][0]['lastname']}}" required></td>
+                </tr>
+                <tr>
+                    <th>Place</th>
+                    <td><input type="text" name="place" value="{{data['view'][0]['place']}}" required></td>
+                </tr>
+                <tr>
+                    <th>Phone</th>
+                    <td><input type="text" name="phone" value="{{data['view'][0]['phone']}}" required></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><input type="text" name="mail" value="{{data['view'][0]['email']}}" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" ><input class="btn btn-warning" type="submit" name="submit" value="Update"></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+{% else %}
+    <center>
+        <h2>Update Profile</h2>
+        <form method="post">
+            <table>
+                <tr>
+                    <th>First Name</th>
+                    <td><input type="text" name="fname" required></td>
+                </tr>
+                <tr>
+                    <th>Last Name</th>
+                    <td><input type="text" name="lname" required></td>
+                </tr>
+                <tr>
+                    <th>Place</th>
+                    <td><input type="text" name="place" required></td>
+                </tr>
+                <tr>
+                    <th>Phone</th>
+                    <td><input type="text" name="phone" required></td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td><input type="text" name="mail" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center" ><input class="btn btn-warning" type="submit" name="submit" value="Update"></td>
+                </tr>
+            </table>
+        </form>
+    </center>
+{% endif %}
+
+<center>
+    <h2>View Profile</h2>
+    <table>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Place</th>
+            <th>Phone</th>
+            <th>Email</th>          
+        </tr>
+        {% for i in data['view']%}
+        <tr>
+            <td>{{i['firstname']}}</td>
+            <td>{{i['lastname']}}</td>
+            <td>{{i['place']}}</td>
+            <td>{{i['phone']}}</td>
+            <td>{{i['email']}}</td>
+            <td><a class="btn btn-primary" href="service_upprof?action=update">Update</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</center>
+<br><br><br>
+{% include 'footer.html'%}

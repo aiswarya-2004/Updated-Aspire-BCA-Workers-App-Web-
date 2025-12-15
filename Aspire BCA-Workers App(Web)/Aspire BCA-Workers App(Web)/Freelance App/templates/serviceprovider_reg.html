@@ -1,0 +1,95 @@
+{% include 'public_header.html' %}
+<br><br><br><br><br>
+<style>
+    form {
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: rgb(153, 213, 178); 
+        text-align: center; 
+        width: 100%; 
+    }
+
+    table {
+        width: 100%;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%; 
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #28a745;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 0 auto; 
+        display: block; 
+    }
+
+    input[type="submit"]:hover {
+        background-color: #218838;
+    }
+
+    th {
+        width: 40%;
+    }
+
+</style>
+<center>
+    <form method="post">
+        <table class="table">
+			<tr>
+				<th>First Name</th>
+				<td><input type="text"  name="firstname" value=""  pattern="[A-za-z ]+$" required class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Last Name</th>
+				<td><input type="text"  name="lastname" value=""  pattern="[A-za-z ]+$" required class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Phone Number</th>
+				<td><input type="text" name="phone" value="" pattern="[0-9]{10}" required title="number format"  class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Email</th>
+				<td><input type="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" name="email" value="" required class="form-control"></td>
+			</tr>
+			<tr>
+				<th>place</th>
+				<td><input type="text" name="place" value="" class="form-control" pattern="[A-za-z ]+$" required></td>
+			</tr>
+
+			<tr>
+				<th>User Name</th>
+				<td><input type="text" name="username" value="" class="form-control" required></td>
+			</tr>
+			<tr>
+				<th>Password</th>
+				<td><input type="Password" name="password" value="" id="password" class="form-control"  required> 				
+		</td>
+		</tr>
+			<tr>
+                <td align="center" colspan="2"><input type="submit" name="submit" value="Sign up" class="btn btn-success" style="width: 100px;"></td>
+			</tr>
+        </table> 
+    </form>
+</center>
+<br><br><br>
+{% include 'footer.html' %}

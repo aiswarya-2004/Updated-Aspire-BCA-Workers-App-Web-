@@ -1,0 +1,112 @@
+{% include 'user_header.html' %}
+<br><br><br><br>
+<div style="margin-bottom: 1em; margin-top: 3em; background:url('/static/assets/img/hero-bg.jpg'); height: 300px; width: 100%; background-size: cover;">
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Arial', sans-serif;
+    }
+
+    center {
+        margin-top: 30px;
+    }
+
+    table {
+        width: 90%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+    .btn-rounded {
+        border-radius: 20px;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .btn-rounded:hover {
+        background-color: #0caf11;
+        color: #fff;
+    }
+</style>
+<form method="post">
+    <center>
+    <table>
+        <tr>
+            <td><input type="text" name="se" placeholder="Search Jobs Here"></td>
+            <td><input type="submit" name="submit" value="search"></td>
+        </tr>
+    </table>
+  </center>
+</form>
+{% if data['view'] %}
+<center>
+    <form method="post" style="margin-bottom: 3rem; padding: 20px; border: 1px solid powderblue; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); background-color: #f4f9fa; border-radius: 8px;">
+        <table class="table">
+            <tr>
+                <th>#</th>
+                <th>Job</th>
+                <th>Details</th>
+                <th>Workers</th>
+                <th>Images</th>
+                <th>Work Hours</th>
+                <th>Add Rating</th>
+            </tr>
+            {% for i in data['view'] %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ i['job'] }}</td>
+                <td>{{ i['details'] }}</td>
+                <td><a href="userviewservice?jid={{ i['job'] }}" class="btn btn-info btn-rounded">Worker</a></td>
+                <td><a href="userviewimg?jid={{ i['job_id'] }}" class="btn btn-info btn-rounded">Images</a></td>
+                <td><a href="userviewwrkhr?jid={{ i['job_id'] }}" class="btn btn-info btn-rounded">Work Hours</a></td>
+                <td><a href="user_rating?jid={{ i['job_id'] }}" class="btn btn-info btn-rounded">Add Rating</a></td>
+            </tr>
+            {% endfor %}
+         </table>
+</center>
+{% else %}
+<center>
+    <h1>Sorry!!! Jobs Are Empty</h1>
+</center>
+{% endif %}
+{% if data['view1'] %}
+    <center>
+        <form method="post" style="margin-bottom: 3rem; padding: 20px; border: 1px solid powderblue; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); background-color: #f4f9fa; border-radius: 8px;">
+            <table class="table">
+                <tr>
+                    <th>#</th>
+                    <th>Job</th>
+                    <th>Details</th>
+                </tr>
+                {% for i in data['view1'] %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ i['job'] }}</td>
+                        <td>{{ i['details'] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </form>
+    </center>
+{% else %}
+<center>
+    <h1>Search Jobs From The List</h1>
+</center>
+{% endif %}
+<br><br><br>
+{% include 'footer.html' %}

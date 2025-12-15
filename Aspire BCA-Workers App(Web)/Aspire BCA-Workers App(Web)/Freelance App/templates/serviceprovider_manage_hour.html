@@ -1,0 +1,86 @@
+{% include 'serviceprovider_header.html' %}
+<br><br><br><br><br><br>  
+<style>
+    th, td {
+        padding: 15px;
+        text-align: center;
+    }
+
+    h2 {
+        font-family: 'Verdana', sans-serif;
+        padding: 20px;
+        color: #4CAF50;
+    }
+
+    table {
+        width: 100%;
+        margin: auto;
+    }
+
+    input[type="datetime-local"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #4CAF50; 
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #45a049
+    }
+
+    .table-striped tbody tr:nth-child(odd) {
+        background-color: #f2f2f2; 
+    }
+
+    .table-striped tbody tr:hover {
+        background-color: #e0e0e0;
+    }
+</style>
+
+<center>
+    <form method="post">
+        <h2>Working Hours</h2>
+        <table class="table table-borderless" style="width: 1000px;">
+            <tr>
+                <th>F Time</th>
+                <td><input type="datetime-local" name="ftime" value="" required class="form-control"></td>
+            </tr>
+            <tr>
+                <th>T Time</th>
+                <td><input type="datetime-local" name="ttime" value="" required class="form-control"></td>
+            </tr>
+            <tr>
+                <td align="center" colspan="2">
+                    <input type="submit" name="submit" value="Submit" class="btn btn-success" style="width: 150px;">
+                </td>
+            </tr>
+        </table>
+
+        <table class="table table-striped" style="width: 1000px;">
+            <tr>
+                <th>#</th>
+                <th>F Time</th>
+                <th>T Time</th>
+            </tr>
+            {% for i in data['view'] %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>{{i['ftime']}}</td>
+                <td>{{i['ttime']}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</center>
+<br><br><br>
+{% include 'footer.html' %}

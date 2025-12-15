@@ -1,0 +1,99 @@
+{% include 'serviceprovider_header.html' %}
+<br><br><br><br><br><br>
+<style>
+    th, td {
+        padding: 20px;
+    }
+
+    h2 {
+        font-family: 'Verdana', sans-serif;
+        padding: 30px;
+    }
+
+    table {
+        width: 100%;
+        margin: auto;
+    }
+
+    input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+        background-color: #28a745;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #218838;
+    }
+
+    .uploaded-files {
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    .uploaded-files img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .delete-btn {
+        margin-top: 10px;
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 15px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background-color: #c82333;
+    }
+</style>
+
+<center>
+    <form method="post" enctype="multipart/form-data">
+        <table class="table table-borderless" style="width: 1000px;">
+            <tr>
+                <th>Images</th>
+                <td><input type="file" name="image" value="" required class="form-control"></td>
+            </tr>
+            <tr>
+                <td align="center" colspan="2">
+                    <input type="submit" name="submit" value="Upload" class="btn btn-success" style="width: 150px;">
+                </td>
+            </tr>
+        </table>
+        <br><br><br><br>
+
+        <table class="uploaded-files table table-striped">
+            <tr>
+                <th>Uploaded Files</th>
+            </tr>
+            {% for i in data['view'] %}
+            <tr>
+                <td>
+                    <img src="/{{i['image']}}" height="200" width="200">
+                    <a href="?action=delete&img_id={{i['image_id']}}&jid={{ data['id'] }}" class="btn btn-outline-info delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</center>
+<br><br><br>
+{% include 'footer.html' %}

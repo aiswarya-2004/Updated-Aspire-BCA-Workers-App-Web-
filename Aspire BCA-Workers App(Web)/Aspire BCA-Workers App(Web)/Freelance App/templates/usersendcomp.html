@@ -1,0 +1,103 @@
+{% include 'user_header.html' %}
+<br><br><br>
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Verdana', sans-serif;
+    }
+
+    center {
+        margin-top: 30px;
+    }
+
+    h2 {
+        font-family: 'Verdana', sans-serif;
+        padding: 20px;
+        background-color: #343a40;
+        color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 70%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    input[type="submit"] {
+        background-color: #28a745;
+        color: #fff;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 0 auto; 
+        display: block;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #218838;
+    }
+</style>
+
+<center>
+    <h2>Send Complaint</h2>
+    <table>
+        <form method="post">
+            <tr>
+                <th>Enter Complaint:</th>
+                <td><input type="text" name="com"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input class="btn btn-success" type="submit" name="submit"></td>
+            </tr>
+        </form>
+    </table>
+</center>
+{% if data['view'] %}
+<center>
+    <table>
+        <tr>
+            <th>Complaint</th>
+            <th>Reply</th>
+            <th>Date</th>
+        </tr>
+        {% for i in  data['view'] %}
+        <tr> 
+            <td>{{ i['complaint'] }}</td>
+            <td>{{ i['reply'] }}</td>
+            <td>{{ i['date'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</center>
+{% else %}
+<center>
+<h2>No Complaints</h2>
+</center>
+{% endif %}
+<br><br><br>
+{% include 'footer.html'%}

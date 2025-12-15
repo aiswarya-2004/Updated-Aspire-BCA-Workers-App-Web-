@@ -1,0 +1,37 @@
+{% include 'admin_header.html' %}
+	<div style="margin-bottom: 1em; margin-top: 3em; background:url('/static/assets/img/hero-bg.jpg') ; height: 300px; width: 100%; background-size: cover;" >
+	</div>
+{% if data['view'] %}
+<center>
+	<form method="post" style="margin-bottom:3rem;  padding: 10px 2px; border: 1px solid powderblue; box-shadow: 2px 4px 6px lightblue;">
+	<table class="table table-striped" style="width: 1000px;">
+		<tr>
+			<th>#</th>
+			<th>Job</th>
+			<th>Details</th>
+			<th>From Time</th>
+			<th>To Time</th>
+			<th>Image</th>
+		</tr>
+		{% for i in data['view'] %}
+
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{i['job']}}</td>
+			<td>{{i['details']}}</td>
+			<td>{{i['ftime']}}</td>
+			<td>{{i['ttime']}}</td>
+			<td><img src="/{{i['image']}}" height="200" width="200"></td>
+		</tr>
+
+		{% endfor %}
+		
+	</table>
+	</form>
+</center>
+{% else %}
+<center>
+<h2>No Job Details Added</h2>
+</center>
+{% endif %}
+{% include 'footer.html' %}

@@ -1,0 +1,89 @@
+{% include 'user_header.html' %}
+<div style="margin-bottom: 1em; margin-top: 3em; background:url('/static/assets/img/hero-bg.jpg'); height: 300px; width: 100%; background-size: cover;"></div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    center {
+        margin-top: 30px;
+    }
+
+    form {
+        margin-bottom: 20px;
+        padding: 20px;
+        border: 1px solid powderblue;
+        box-shadow: 0 4px 6px lightblue;
+        background-color: #f4f9fa;
+        border-radius: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+    .btn-outline-info {
+        border: 2px solid #17a2b8;
+        color: #17a2b8;
+        background-color: #fff;
+        padding: 8px 16px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        margin-right: 10px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #17a2b8;
+        color: #fff;
+    }
+</style>
+
+<center>
+    <form method="post">
+        <table class="table table-striped" style="width: 1000px;">
+            <h2>Service Providers</h2>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Place</th>
+                <th>Phone</th>
+                <th>Email</th>
+            </tr>
+            {% for i in data['view'] %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{i['firstname']}} {{i['lastname']}}</td>
+                    <td>{{i['place']}}</td>
+                    <td>{{i['phone']}}</td>
+                    <td>{{i['email']}}</td>
+                    <td><a href="userviewloc?srv_id={{i['serviceprovider_id']}}" class="btn btn-outline-info">Available Location</a></td>
+                    <td><a href="send_request?srv_id={{i['serviceprovider_id']}}" class="btn btn-outline-info">Send Request</a></td>			
+                </tr>
+            {% endfor %}	
+        </table>	
+    </form>
+</center>
+
+{% include 'footer.html' %}

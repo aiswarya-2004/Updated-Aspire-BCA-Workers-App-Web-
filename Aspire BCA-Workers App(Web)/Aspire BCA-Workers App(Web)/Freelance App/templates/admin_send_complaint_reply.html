@@ -1,0 +1,48 @@
+{% include 'admin_header.html' %}
+
+<div style="margin-bottom: 1em; margin-top: 3em; background: url('/static/assets/img/hero-bg.jpg'); height: 300px; width: 100%; background-size: contain;"></div>
+
+{% if data['view'] %}
+<center>
+    <form method="post" style="margin-bottom: 3rem; padding: 10px 2px; border: 1px solid powderblue; box-shadow: 2px 4px 6px lightblue;">
+        <table class="table" style="width: 1000px;">
+            <thead>
+                <tr style="background-color: #3498db; color: #ffffff;">
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Complaint</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data['view'] %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ i['firstname'] }} {{ i['lastname'] }}</td>
+                    <td>{{ i['date'] }}</td>
+                    <td>{{ i['complaint'] }}</td>
+
+                    {% if i['reply'] == 'Pending' %}
+                    <td>
+                        <input type="text" name="reply{{ loop.index }}" class="form-control">
+                    </td>
+                    <td>
+                        <input type="submit" name="submit{{ loop.index }}" value="Send" class="btn btn-success" style="width:150px">
+                    </td>
+                    {% else %}
+                    <td style="color: rgb(211, 8, 11)">{{ i['reply'] }}</td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</center>
+{% else %}
+<center>
+    <h1>No Complaints</h1>
+</center>
+{% endif %}
+<br><br><br>
+{% include 'footer.html' %}
